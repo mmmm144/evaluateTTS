@@ -1,0 +1,27 @@
+# Virtual environment
+eval/
+
+# Outputs (generated audio)
+outputs/
+
+# Temporary directories
+tmpdir/
+tmp/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE files
+.vscode/
+.idea/
+.gemini/

@@ -1,0 +1,14 @@
+[
+    {
+        "id": "short_01",
+        "text": "Xin chào, bạn khỏe không?",
+        "category": "short",
+        "difficulty": "easy"
+    },
+    {
+        "id": "long_01",
+        "text": "Nghiên cứu khoa học không chỉ là việc tìm kiếm tri thức mới mà còn là quá trình kiểm chứng.",
+        "category": "long",
+        "difficulty": "medium"
+    }
+]
