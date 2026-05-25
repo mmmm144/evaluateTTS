@@ -17,4 +17,5 @@ psutil
 gradio
 pyloudnorm
 vieneu
+TTS
 protobuf

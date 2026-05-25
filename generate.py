@@ -3,7 +3,7 @@ import json
 import pandas as pd
 from tqdm import tqdm
 import argparse
-from model_wrappers import MMSTTSWrapper, VieNeuTTSWrapper, VieNeuLoraTTSWrapper, VnTTSWrapper
+from model_wrappers import MMSTTSWrapper, VieNeuTTSWrapper, VieNeuLoraTTSWrapper, XTTSWrapper
 from utils.audio_utils import process_and_save_audio
 
 def main():
@@ -24,11 +24,10 @@ def main():
         texts_data = json.load(f)
         
     models = [
+        XTTSWrapper(model_repo="aiMy144/XTTSv2VietAudiobook", device=args.device),
         MMSTTSWrapper(device=args.device),
+        VieNeuLoraTTSWrapper(lora_repo="anyu205/VieNeu-TTS-0.3B-lora-aimy144-dataset", device=args.device),
         VieNeuTTSWrapper(device=args.device),
-        VieNeuLoraTTSWrapper(lora_repo="aiMy144/VieNeu-TTS-v2-lora", device=args.device),
-        VieNeuLoraTTSWrapper(lora_repo="anyu205/VieNeu-TTS-v2-lora", device=args.device),
-        VnTTSWrapper(device=args.device)
     ]
     
     generation_stats = []
