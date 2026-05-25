@@ -12,26 +12,33 @@ class VieNeuLoraTTSWrapper(BaseTTSWrapper):
     def load_model(self):
         try:
             from vieneu import Vieneu
-            try:
-                self.model = Vieneu(backbone_repo=self.base_model, backbone_device=self.device, codec_repo="neuphonic/neucodec", gguf_filename=None)
-            except TypeError:
-                self.model = Vieneu(model_name=self.base_model, device=self.device, codec_repo="neuphonic/neucodec", gguf_filename=None)
-            print(f"[{self.model_name}] Loading LoRA adapter...")
-            self.model.load_lora_adapter(self.model_name)
+            # Since 'anyu205/VieNeu-TTS-0.3B-lora-aimy144-dataset' is a full model, load it as backbone directly.
+            # Real PEFT adapters contain adapter_config.json, which this model does not.
+            if "anyu205" in self.model_name or "aimy144-dataset" in self.model_name:
+                print(f"[{self.model_name}] Loading as a full fine-tuned backbone model...")
+                try:
+                    self.model = Vieneu(backbone_repo=self.model_name, backbone_device=self.device, codec_repo="neuphonic/neucodec", gguf_filename=None)
+                except TypeError:
+                    self.model = Vieneu(model_name=self.model_name, device=self.device, codec_repo="neuphonic/neucodec", gguf_filename=None)
+            else:
+                # Standard base model loading with adapter
+                try:
+                    self.model = Vieneu(backbone_repo=self.base_model, backbone_device=self.device, codec_repo="neuphonic/neucodec", gguf_filename=None)
+                except TypeError:
+                    self.model = Vieneu(model_name=self.base_model, device=self.device, codec_repo="neuphonic/neucodec", gguf_filename=None)
+                print(f"[{self.model_name}] Loading LoRA adapter...")
+                self.model.load_lora_adapter(self.model_name)
         except ImportError:
             raise RuntimeError("Please install vieneu package: pip install vieneu")
             
     def generate_audio(self, text):
         import torch
         with torch.inference_mode():
-            # LoRA model uses same reference audio approach as base
-            # Temperature and top_k can be tuned if LoRA has issues
             audio_output = self.model.infer(
                 text=text,
-                ref_audio=self.ref_audio,
-                ref_text=self.ref_text,
                 temperature=0.5,  # Stable generation
                 top_k=50,  # Default
+                max_chars=256,  # Default single-chunk limit for natural prosody
                 silence_p=0.15,  # Default
                 apply_watermark=False
             )

@@ -1,0 +1,41 @@
+{
+  "test_sets": {
+    "medium_sentences": [
+      {
+        "id": "medium_001",
+        "text": "Để xây dựng một tương lai tươi sáng và bền vững cho thế hệ mai sau, mỗi cá nhân trong xã hội cần phải không ngừng nỗ lực học tập và đóng góp sức mình vào công cuộc đổi mới của đất nước.",
+        "category": "social",
+        "difficulty": "medium"
+      },
+      {
+        "id": "medium_002",
+        "text": "Vào những ngày cuối tuần nắng đẹp đầy ấm áp, gia đình chúng tôi thường cùng nhau đi dạo quanh công viên bờ sông để hít thở bầu không khí trong lành và tận hưởng những khoảnh khắc hạnh phúc bên nhau.",
+        "category": "family",
+        "difficulty": "medium"
+      },
+      {
+        "id": "medium_003",
+        "text": "Dưới ánh nắng ban mai rực rỡ của một ngày mới, những cánh hoa anh đào mỏng manh khẽ lay động trước gió như đang đón chào sự trở lại đầy sức sống của mùa xuân trên khắp mọi nẻo đường.",
+        "category": "nature",
+        "difficulty": "medium"
+      },
+      {
+        "id": "medium_004",
+        "text": "Sự phát triển nhanh chóng của nền khoa học công nghệ hiện đại đã mang lại rất nhiều sự tiện ích vượt trội cho cuộc sống hằng ngày của con người nhưng đồng thời cũng đặt ra nhiều thách thức lớn.",
+        "category": "science",
+        "difficulty": "medium"
+      },
+      {
+        "id": "medium_005",
+        "text": "Khi chúng ta biết chia sẻ và thấu hiểu lẫn nhau trong cuộc sống thường nhật, những khó khăn thử thách sẽ dần trở nên nhẹ nhàng hơn và tình cảm giữa con người với con người sẽ ngày càng khăng khít.",
+        "category": "emotion",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "metadata": {
+    "total_texts": 5,
+    "created_date": "2026-05-25",
+    "description": "Custom curated evaluation dataset for Vietnamese TTS models (10-15s audio, no numbers, no English)"
+  }
+}

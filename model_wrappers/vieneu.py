@@ -24,13 +24,11 @@ class VieNeuTTSWrapper(BaseTTSWrapper):
     def generate_audio(self, text):
         import torch
         with torch.inference_mode():
-            # Use voice cloning with ref audio (optimized parameters from testing)
             audio_output = self.model.infer(
                 text=text,
-                ref_audio=self.ref_audio,
-                ref_text=self.ref_text,
                 temperature=0.5,  # Lower temperature = more stable/less repetitive
                 top_k=50,  # Default, good balance
+                max_chars=256,  # Default single-chunk limit for natural prosody
                 silence_p=0.15,  # Default inter-chunk silence
                 apply_watermark=False  # Slightly improves quality
             )
